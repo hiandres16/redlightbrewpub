@@ -1,0 +1,306 @@
+<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Mon Dec 28 2026 20:10:28 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="red-light-brewpub.webflow.io" data-wf-page="696e84efd25dbbc03cf4ed0d" data-wf-site="68d6c3466f48c0771520d7ba" data-wf-status="1" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Accessibility</title><meta content="Accessibility" property="og:title"/><meta content="Accessibility" name="twitter:title"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/css/red-light-brewpub.webflow.shared.ebc8dd70e.css" rel="stylesheet" type="text/css" integrity="sha384-68jdcO86rdR7gxEjbCLl9Cu+5+i+iU99g9zngHeYbpZvG747pNFikdn6ytBL9v3z" crossorigin="anonymous"/><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/69433c20cd3bbea39892a014_favicon-redlight.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/696e7c220c5deee916399997_web-clip.png" rel="apple-touch-icon"/><script>
+  (function () {
+    try {
+      if (localStorage.getItem('isAllowed') === 'yes') {
+        document.documentElement.classList.add('age-verified');
+      } else {
+        document.documentElement.classList.add('age-not-verified');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('age-not-verified');
+    }
+  })();
+</script>
+
+<style>
+  html.age-verified .age-screen {
+    display: none !important;
+  }
+
+  html.age-not-verified body {
+    overflow: hidden;
+  }
+</style></head><body><div data-wf--nav--nav-position="default" class="nav_component"><div class="u-embed-css w-embed"><style>
+body:has(.nav_component .w-nav-button.w--open):not(:has(.nav_desktop_wrap:not(.w-condition-invisible))) { overflow: hidden; }
+/* on smaller screens */
+@media (width < 65em) {
+	/* disable scroll when mobile menu is open */
+	body:has(.nav_component .w-nav-button.w--open) { overflow: hidden; }
+}
+/* on larger screens */
+@container (min-width: 65em) {
+	/* show desktop nav & dropdown backdrop */
+	.nav_desktop_wrap, .nav_dropdown_backdrop { display: block; }
+	/* hide mobile nav & mobile menu backdrop */
+	.nav_desktop_wrap:not(.w-condition-invisible) ~ .nav_mobile_wrap, .nav_desktop_wrap:not(.w-condition-invisible) ~ .nav_menu_backdrop { display: none; }
+}
+/* dropdown list: initial state */
+html:not(.wf-design-mode) .nav_dropdown_component > .w-dropdown-list {
+	/* removes display none to enable css transitions */
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr);
+	/* sets list to 0 height by default */
+	grid-template-rows: 0fr;
+	transition: grid-template-rows var(--nav--dropdown-close-duration);
+	/* makes list content not focusable when closed */
+	visibility: hidden;
+	opacity: 0;
+}
+/* makes list content focusable when opened */
+html:not(.wf-design-mode) .nav_dropdown_component > .w-dropdown-list.w--open {
+	visibility: visible;
+	opacity: 1;
+}
+/* sets list child to overflow hidden to enable css height transition */
+.nav_dropdown_component > .w-dropdown-list > * {
+	overflow: hidden;
+}
+/* set open state of dropdown list */
+.nav_dropdown_component:has(> .w-dropdown-toggle[aria-expanded="true"]) > .w-dropdown-list {
+	--nav--dropdown-close-duration: var(--nav--dropdown-open-duration);
+	grid-template-rows: 1fr;
+}
+/* on desktop, delay dropdown opening if another dropdown is open */
+.nav_desktop_wrap:has(.nav_dropdown_component > .w-dropdown-toggle.w--open[aria-expanded="false"]) .nav_dropdown_component:has(> .w--open[aria-expanded="true"]) > .w-dropdown-list {
+	transition-delay: var(--nav--dropdown-close-duration);
+}
+/* reveal dropdown backdrop when dropdown open */
+.nav_dropdown_backdrop {
+	transition: opacity var(--nav--dropdown-close-duration);
+}
+body:has(.nav_dropdown_component > [aria-expanded="true"]) .nav_dropdown_backdrop {
+	opacity: 1;
+}
+/* reveal mobile menu backdrop on menu open */
+.nav_menu_backdrop {
+	transition: opacity var(--nav--menu-close-duration);
+}
+.nav_component:has(.w-nav-button.w--open) .nav_menu_backdrop {
+	opacity: 1;
+}
+/* menu animations */
+@keyframes menuOpen {
+ from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+ to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes menuClose {
+ from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+ to { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+}
+/* menu open */
+.nav_component:has(.w-nav-button.w--open) .w-nav-menu {
+	animation: menuOpen var(--nav--menu-open-duration) ease-in-out forwards;
+}
+/* menu close */
+.nav_component:has(.w-nav-button:not(.w--open)) .w-nav-menu {
+	animation: menuClose var(--nav--menu-close-duration) ease-in-out forwards;
+}
+/* position overflow to top of screen */
+.nav_component .w-nav-overlay {
+ top: 0;
+ min-height: 100vh;
+}
+/* open dropdown on mobile */
+.nav_mobile_wrap [data-open-on-mobile] > .w-dropdown-toggle {
+	display: none;
+}
+.nav_mobile_wrap [data-open-on-mobile] > .w-dropdown-list {
+	visibility: visible !important;
+	opacity: 1 !important;
+	display: block !important;
+	grid-template-rows: 1fr !important;
+}
+/* nav banner */
+html:has(.nav_banner_wrap:not(.w-condition-invisible)):not(.hide-nav-banner) {
+	--nav--height-total: calc(var(--nav--banner-height) + var(--nav--height));
+}
+.hide-nav-banner .nav_banner_wrap {
+	display: none;
+}
+.wf-design-mode .nav_mobile_menu_wrap {
+	width: 100%;
+}
+</style></div><header class="nav_desktop_wrap"><div class="nav_desktop_contain"><div class="nav_desktop_layout"><a aria-label="Home Page" href="/" class="nav_desktop_logo w-inline-block"><div STYLE="" class="u-max-width-full"><img src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202.png" loading="lazy" sizes="(max-width: 991px) 100vw, (max-width: 1919px) 22px, 1vw" srcset="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202-p-500.png 500w, https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202.png 574w" alt=""/></div></a><nav aria-label="Main" data-wf--menu--variant="desktop" class="nav_links_component w-variant-23049969-09ac-2789-520b-3c6ae895bbc6"><ul role="list" class="nav_links_wrap w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-list-unstyled"><li class="nav_links_item"><a href="/" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block"><div class="nav_links_text">Home</div></a></li><li class="nav_links_item"><a href="/menus" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block"><div class="nav_links_text">Menus</div></a></li><li class="nav_links_item"><a href="/events" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block"><div class="nav_links_text">Events</div></a></li><li class="nav_links_item"><a href="/story" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block"><div class="nav_links_text">Story</div></a></li><li class="nav_links_item"><a href="https://www.toasttab.com/local/order/redlight-redlight-2810-corrine-dr/r-cda6492c-1a12-4deb-8c0b-aa562df1f914?diningOption=takeout&amp;rwg_token=ACgRB3c-sG_8UuEZXZmO9C0VAfNGC0YZKDiF_rh91dS-IO1pP_ftBNeRdNam3LIBra8t-QUBZraveMBigfI1aDt8aqP8t60uSA==" target="_blank" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block"><div class="nav_links_text">Order</div></a></li></ul><ul role="list" class="nav_actions_wrap w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-list-unstyled"><li class="nav_buttons_item is-main w-variant-23049969-09ac-2789-520b-3c6ae895bbc6"><a href="https://www.instagram.com/redlightredlight/" target="_blank" class="w-inline-block"><img src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6940747f808bd9b7d06d635d_instagram%201.png" loading="lazy" alt=""/></a></li><li class="nav_buttons_item"><div data-wf--button-main--style="primary" data-button=" " data-trigger="hover focus" class="button_main_wrap"><div class="clickable_wrap u-cover-absolute"><a target="" href="mailto:redlight.redlight@gmail.com" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Contact</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Contact</span></button></div><div aria-hidden="true" class="button_main_text u-text-style-main">Contact</div></div></li></ul></nav></div></div></header><div data-animation="default" data-collapse="all" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="nav_mobile_wrap w-nav"><div class="nav_mobile_contain"><div class="nav_mobile_layout"><a aria-label="Home Page" href="/" class="nav_mobile_logo w-inline-block"><div STYLE="" class="u-max-width-full"><img src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202.png" loading="lazy" sizes="(max-width: 991px) 100vw, (max-width: 1919px) 22px, 1vw" srcset="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202-p-500.png 500w, https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202.png 574w" alt=""/></div></a><nav role="navigation" class="nav_mobile_menu_wrap w-nav-menu"><div data-lenis-prevent="" class="nav_mobile_menu_scroll"><nav aria-label="Main" data-wf--menu--variant="mobile" class="nav_links_component"><ul role="list" class="nav_links_wrap w-list-unstyled"><li class="nav_links_item"><a href="/" class="nav_links_link w-inline-block"><div class="nav_links_text">Home</div></a></li><li class="nav_links_item"><a href="/menus" class="nav_links_link w-inline-block"><div class="nav_links_text">Menus</div></a></li><li class="nav_links_item"><a href="/events" class="nav_links_link w-inline-block"><div class="nav_links_text">Events</div></a></li><li class="nav_links_item"><a href="/story" class="nav_links_link w-inline-block"><div class="nav_links_text">Story</div></a></li><li class="nav_links_item"><a href="https://www.toasttab.com/local/order/redlight-redlight-2810-corrine-dr/r-cda6492c-1a12-4deb-8c0b-aa562df1f914?diningOption=takeout&amp;rwg_token=ACgRB3c-sG_8UuEZXZmO9C0VAfNGC0YZKDiF_rh91dS-IO1pP_ftBNeRdNam3LIBra8t-QUBZraveMBigfI1aDt8aqP8t60uSA==" target="_blank" class="nav_links_link w-inline-block"><div class="nav_links_text">Order</div></a></li></ul><ul role="list" class="nav_actions_wrap w-list-unstyled"><li class="nav_buttons_item is-main"><a href="https://www.instagram.com/redlightredlight/" target="_blank" class="w-inline-block"><img src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6940747f808bd9b7d06d635d_instagram%201.png" loading="lazy" alt=""/></a></li><li class="nav_buttons_item"><div data-wf--button-main--style="primary" data-button=" " data-trigger="hover focus" class="button_main_wrap"><div class="clickable_wrap u-cover-absolute"><a target="" href="mailto:redlight.redlight@gmail.com" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Contact</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Contact</span></button></div><div aria-hidden="true" class="button_main_text u-text-style-main">Contact</div></div></li></ul></nav></div></nav><div data-state="open" class="nav_button_wrap w-nav-button"><div class="nav_button_layout"><div class="nav_button_line is-1"></div><div class="nav_button_line is-2"></div></div></div></div></div></div><div class="nav_dropdown_backdrop"></div><div class="nav_menu_backdrop"></div></div><section class="terms-section"><div class="center-text-wrapper"><h3 class="service-item-heading heading-scroll-into-view-interaction">Accessibility</h3><p class="service-item-para paragraph-scroll-into-view-interaction">Red Light Brewpub (“we”) is committed to ensuring digital accessibility for all visitors, including individuals with disabilities. We are continually working to improve the accessibility and usability of our website, <a target="_new" href="https://red-light-brewpub.webflow.io/">https://red-light-brewpub.webflow.io/</a>, and strive to make our online experience inclusive for everyone.<br/><br/>To support this commitment, Red Light Brewpub aims to implement the relevant portions of the World Wide Web Consortium’s Web Content Accessibility Guidelines (WCAG) 2.1 Level AA as our accessibility standard, to the greatest extent feasible.<br/><br/>Please be aware that our accessibility efforts are ongoing. As we continue to improve our website, some content may not yet fully conform to the strictest accessibility standards. We are actively working to identify and address any areas that may present accessibility barriers.<br/><br/>If you experience difficulty accessing any part of our website, or if you have questions or concerns regarding the accessibility of any page, please contact us by email at <a href="#"><strong>redlight.redlight@gmail.com</strong></a> When reaching out, please include the specific webpage or feature you are referring to so we can better assist you and work toward a solution.<br/><br/>If you need assistance obtaining information about our products or services, or require additional support, please contact us during regular business hours. We are happy to assist in any way we can.<strong>‍</strong></p></div></section><div class="u-position-fixed"><div class="w-embed"><style>
+:root {
+  --grid-breakout: [full-start] minmax(0, 1fr) [content-start] repeat(var(--site--column-count), minmax(0, var(--site--column-width))) [content-end] minmax(0, 1fr) [full-end];
+  --grid-breakout-single: [full-start] minmax(0, 1fr) [content-start] minmax(0, calc(100% - var(--site--margin) * 2)) [content-end] minmax(0, 1fr) [full-end];
+}
+::before, ::after {
+	box-sizing: border-box;
+}
+.w-embed:before, .w-embed:after,
+.w-richtext:before, .w-richtext:after {
+	content: unset;
+}
+html {
+	background-color: var(--_theme---background);
+}
+button {
+	background-color: unset;
+	padding: unset;
+	text-align: inherit;
+}
+button:not(:disabled) {
+	cursor: pointer;
+}
+video {
+	width: 100%;
+	object-fit: cover;
+}
+/* remove padding of empty element */
+.wf-empty {
+	padding: 0;
+}
+svg {
+	max-width: 100%;
+}
+@media (prefers-color-scheme: light) {
+	option { color: black; }
+}
+img::selection {
+	background: transparent;
+}
+/* Typography */
+body {
+	text-transform: var(--_text-style---text-transform);
+	font-smoothing: antialiased;
+	-webkit-font-smoothing: antialiased;
+}
+/* Clear Defaults */
+a:not([class]) {
+	text-decoration: underline;
+}
+
+select:has(option[value=""]:checked) {
+	color: color-mix(in lab, currentcolor 60%, transparent)
+}
+/* Selection Color */
+::selection {
+	background-color: var(--_theme---selection--background);
+	color: var(--_theme---selection--text);
+}
+/* Margin Trim */
+:is(.u-margin-trim,.u-rich-text) > :not(:not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim) ~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim)),
+:is(.u-margin-trim,.u-rich-text) > :not(:not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim) ~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim)).u-display-contents > :first-child {
+	margin-top: 0;
+}
+:is(.u-margin-trim,.u-rich-text) > :not(:has(~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim))),
+:is(.u-margin-trim,.u-rich-text) > :not(:has(~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim))).u-display-contents > :last-child {
+	margin-bottom: 0;
+}
+
+
+/* Line Clamp */
+.u-line-clamp-1, .u-line-clamp-2, .u-line-clamp-3, .u-line-clamp-4 {
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+}
+.u-line-clamp-2 { -webkit-line-clamp: 2; }
+.u-line-clamp-3 { -webkit-line-clamp: 3; }
+.u-line-clamp-4 { -webkit-line-clamp: 4; }
+/* Child Contain */
+.u-child-contain > * {
+	width: 100%;
+	max-width: inherit !important;
+  margin-inline: 0 !important;
+	margin-top: 0 !important;
+}
+/* Hide */
+.u-hide-if-empty:empty,
+.u-hide-if-empty:not(:has(> :not(.w-condition-invisible))),
+.u-hide-if-empty-cms:not(:has(.w-dyn-item)),
+.u-embed-js,
+.u-embed-css {
+	display: none !important;
+}
+/* Focus State */
+a, button, :where([tabindex]), [data-outline] {
+	outline-offset: var(--focus--offset-outer);
+}
+
+/* Disabled */
+[data-button]:has(button:disabled) {
+	opacity: 0.5;
+  pointer-events: none;
+}
+/* Play Button */
+.button_toggle_wrap:has([aria-pressed="true"]) .button_toggle_play {
+	opacity: 0;
+}
+.button_toggle_wrap:has([aria-pressed="true"]) .button_toggle_pause {
+	opacity: 1;
+}
+/* Global / Clickable Component */
+.wf-design-mode .clickable_wrap {
+	z-index: 0;
+}
+.clickable_wrap a[href="#"] {
+	display: none;
+}
+.clickable_wrap a[href="#"] ~ button {
+	display: block;
+}
+/* Responsive Above */
+@container threshold-large (width >= 62em) {
+	.u-order-unset-above { order: unset !important; }
+	.u-all-unset-above { all: unset !important; }
+	.u-grid-below { display: flex !important; }
+}
+@container threshold-medium (width >= 48em) {
+	.u-order-unset-above { order: unset !important; }
+	.u-all-unset-above { all: unset !important; }
+	.u-grid-below { display: flex !important; }
+}
+@container threshold-small (width >= 30em) {
+	.u-order-unset-above { order: unset !important; }
+	.u-all-unset-above { all: unset !important; }
+	.u-grid-below { display: flex !important; }
+}
+/* Responsive Below */
+@container threshold-large (width < 62em) {
+	.u-order-unset-below { order: unset !important; }
+	.u-all-unset-below { all: unset !important; }
+	.u-grid-above { display: flex !important; }
+}
+@container threshold-medium (width < 48em) {
+	.u-order-unset-below { order: unset !important; }
+	.u-all-unset-below { all: unset !important; }
+	.u-grid-above { display: flex !important; }
+}
+@container threshold-small (width < 30em) {
+	.u-order-unset-below { order: unset !important; }
+	.u-all-unset-below { all: unset !important; }
+	.u-grid-above { display: flex !important; }
+}
+/* State Manager */
+[data-state] { --_state---true: 1; --_state---false: 0; }
+.is-active,
+[data-state~="checked"]:is(:checked, :has(:checked)),
+[data-state~="current"]:is(.w--current, :has(.w--current)),
+[data-state~="open"]:is(.w--open, :has(.w--open)),
+[data-state~="expanded"]:is([aria-expanded="true"], :has([aria-expanded="true"])),
+[data-state~="external"]:is([target="_blank"], :has([target="_blank"])) { 
+	--_state---true: 0; --_state---false: 1;
+}
+.wf-design-mode [data-trigger~="preview"],
+[data-trigger~="focus"]:is(:focus-visible, :has(:focus-visible)),
+[data-trigger~="group"]:has([data-trigger~="focus-other"]:focus-visible, [data-trigger~="focus-other"] :focus-visible)
+  [data-trigger~="focus-other"]:not(:focus-visible, :has(:focus-visible)) {
+	--_trigger---on: 0; --_trigger---off: 1;
+}
+@media (hover: hover) {
+	[data-button]:hover,
+  [data-trigger~="hover"]:is(a:hover,button:hover,:has(a:hover,button:hover)),
+	[data-trigger~="group"]:has([data-trigger~="hover-other"]:hover) [data-trigger~="hover-other"]:not(:hover) { 
+		--_trigger---on: 0; --_trigger---off: 1;
+	}
+	[data-trigger~="hover-other"]:hover { --_trigger---on: 1 !important; --_trigger---off: 0 !important; }
+}
+@media (hover: none) {
+  [data-trigger~="mobile"] { --_trigger---on: 0; --_trigger---off: 1; }
+}
+</style></div></div><section class="footer-light"><div class="container--80rem"><div class="footer-wrapper-two"><div class="footer-block-two"><a href="#" class="footer-brand w-inline-block"><img src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202.png" loading="lazy" sizes="(max-width: 767px) 26px, (max-width: 991px) 3vw, (max-width: 1919px) 26px, 1vw" srcset="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202-p-500.png 500w, https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/6954358f7b778fe50557e69f_Asset%202.png 574w" alt="" class="image-2"/></a><div class="footer-title red bold">DROP IN</div></div><div class="footer-block-two"><div class="footer-title red">Address:</div><a href="#" class="footer-link-two margin">810 Corrine Dr<br/>Orlando, FL 32803</a><div class="footer-title red">Social</div><a href="https://www.instagram.com/redlightredlight/" class="footer-brand social w-inline-block"><div class="instagram-icon"><div class="w-embed"><svg width=" 100%" height=" 100%" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M24.7951 0H9.20267C6.76269 0.00299971 4.42353 0.973682 2.69831 2.69911C0.973094 4.42454 0.00269924 6.76383 0 9.2038V24.7962C0.00269924 27.2362 0.973094 29.5755 2.69831 31.3009C4.42353 33.0263 6.76269 33.997 9.20267 34H24.7951C27.2354 33.9976 29.5752 33.0272 31.3009 31.3017C33.0266 29.5762 33.9973 27.2366 34 24.7962V9.2038C33.9973 6.76343 33.0266 4.42381 31.3009 2.69831C29.5752 0.972818 27.2354 0.00239985 24.7951 0ZM17 26.2933C15.162 26.2933 13.3652 25.7483 11.8369 24.7271C10.3086 23.706 9.11747 22.2545 8.41408 20.5564C7.71069 18.8583 7.52665 16.9897 7.88524 15.187C8.24382 13.3842 9.12892 11.7283 10.4286 10.4286C11.7283 9.12892 13.3842 8.24382 15.187 7.88524C16.9897 7.52665 18.8583 7.71069 20.5564 8.41408C22.2545 9.11747 23.706 10.3086 24.7271 11.8369C25.7483 13.3652 26.2933 15.162 26.2933 17C26.2897 19.4636 25.3095 21.8253 23.5674 23.5674C21.8253 25.3095 19.4636 26.2897 17 26.2933ZM26.52 9.89627C25.9767 9.89627 25.4455 9.73515 24.9937 9.43328C24.542 9.13141 24.1898 8.70236 23.9819 8.20037C23.774 7.69839 23.7196 7.14602 23.8256 6.61311C23.9316 6.08021 24.1932 5.59071 24.5774 5.2065C24.9616 4.8223 25.4511 4.56065 25.984 4.45465C26.517 4.34865 27.0693 4.40306 27.5713 4.61098C28.0733 4.81891 28.5023 5.17103 28.8042 5.6228C29.1061 6.07458 29.2672 6.60572 29.2672 7.14907C29.2666 7.87749 28.977 8.5759 28.4619 9.09097C27.9468 9.60604 27.2484 9.89567 26.52 9.89627Z" fill="currentColor"/>
+<path d="M17.0006 10.1836C15.6523 10.1836 14.3343 10.5834 13.2133 11.3325C12.0922 12.0815 11.2185 13.1462 10.7025 14.3918C10.1865 15.6375 10.0515 17.0081 10.3146 18.3305C10.5776 19.6529 11.2269 20.8676 12.1803 21.8209C13.1336 22.7743 14.3483 23.4236 15.6707 23.6866C16.993 23.9496 18.3637 23.8146 19.6093 23.2987C20.855 22.7827 21.9197 21.909 22.6687 20.7879C23.4178 19.6669 23.8176 18.3489 23.8176 17.0006C23.8158 15.1932 23.097 13.4603 21.819 12.1822C20.5409 10.9042 18.808 10.1854 17.0006 10.1836Z" fill="currentColor"/>
+<path d="M26.5476 6.41406C26.4084 6.41406 26.2723 6.45533 26.1566 6.53267C26.0408 6.61 25.9506 6.71993 25.8973 6.84853C25.8441 6.97713 25.8301 7.11864 25.8573 7.25517C25.8844 7.39169 25.9515 7.51709 26.0499 7.61552C26.1483 7.71395 26.2737 7.78098 26.4102 7.80814C26.5468 7.83529 26.6883 7.82135 26.8169 7.76808C26.9455 7.71482 27.0554 7.62461 27.1327 7.50887C27.2101 7.39313 27.2514 7.25705 27.2514 7.11786C27.2511 6.93129 27.1768 6.75245 27.0449 6.62053C26.9129 6.4886 26.7341 6.41436 26.5476 6.41406Z" fill="currentColor"/>
+</svg></div></div></a><div class="footer-title">#Follow us on Socials</div></div><div class="footer-block-two gap"><div class="footer-title red">Hours:</div><div class="footer-title">Monday - Tuesday: <br/>Closed</div><div class="footer-title">Wednesday - Thursday:<br/>3 - 10PM</div><div class="footer-title">Friday - Saturday:<br/>11AM - 11PM</div><div class="footer-title">Sunday: <br/>11AM - 5PM</div></div><div class="footer-block-two"><div class="footer-title red">Links:</div><a href="/" class="footer-link-two">Home</a><a href="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/695b49e1d083e25db5eb6634_REDLIGHT_MENU_FINAL%20copy.pdf" class="footer-link-two">Menu</a><a href="/events" class="footer-link-two">Events</a><a href="/story" class="footer-link-two">Story</a><a href="https://www.toasttab.com/local/order/redlight-redlight-2810-corrine-dr/r-cda6492c-1a12-4deb-8c0b-aa562df1f914?diningOption=takeout&amp;rwg_token=ACgRB3c-sG_8UuEZXZmO9C0VAfNGC0YZKDiF_rh91dS-IO1pP_ftBNeRdNam3LIBra8t-QUBZraveMBigfI1aDt8aqP8t60uSA==" class="footer-link-two">Order</a></div></div><div class="footer-divider-two"></div><div class="footer-bottom"><div class="footer-copyright">© 2025 Red Light Redlight Brewpub |  <a href="/privacy-policy">Privacy Policy</a> |<a href="/accessibility" aria-current="page" class="w--current"> Accessibility</a><br/>Designed by <a href="https://www.juniperbranding.com"> www.juniperbranding.com</a></div></div></div></section><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=68d6c3466f48c0771520d7ba" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/js/webflow.schunk.5fb1f405f8adf0a8.js" type="text/javascript" integrity="sha384-kDvXZ18eZ7OpZQ79UDO3335PLLWCzFGJGAnFqnDlx6l2RkBrx9Jk14Ln33xX0CUJ" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68d6c3466f48c0771520d7ba/js/webflow.0917c483.2111315a8e775e3f.js" type="text/javascript" integrity="sha384-ahCWHMw7qKXJlDAJrLLxdg2yGKVbkbIvZuw3paSK0Y6QpmPREgk7/cB3PKkOFRHp" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script></body></html>
